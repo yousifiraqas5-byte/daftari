@@ -2,7 +2,7 @@
    DAFTARI - Service Worker
 ========================================================= */
 
-const CACHE_NAME = "daftari-v132";
+const CACHE_NAME = "daftari-v147";
 
 const ASSETS = [
     "./",
