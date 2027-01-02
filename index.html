@@ -70,7 +70,7 @@
             <div>
                 <div class="brand">
                     دفتري
-                    <span class="app-upd" id="appUpd">آخر تحديث 02/01/2027 8:50 ص · v174</span>
+                    <span class="app-upd" id="appUpd">آخر تحديث 02/01/2027 8:53 ص · v175</span>
                 </div>
 
                 <div
@@ -456,7 +456,7 @@
                         </span>
 
                         <small>
-                            حساب الصب والتسليح
+                            حساب كميات الصب
                         </small>
 
                     </div>
@@ -4798,6 +4798,7 @@ body.dark #madani{--acc:var(--primary-light)}
 #madani [hidden]{display:none}
 #madani .note{font-size:14px;margin:0}
 </style>
+<div class="ecu-item ecu-expand ecu-separated" id="concreteQty"><details class="ecu-details"><summary class="ecu-summary"><div class="ecu-info"><strong>حساب كميات الصب</strong><span>السمنت والرمل والحصو والماء والحديد</span></div></summary><div class="ecu-body">
 <div id="madani">
 <p>اكتب قياسات الصب ويطلعلك السمنت والرمل والحصو.</p>
 <section>
@@ -4856,6 +4857,7 @@ body.dark #madani{--acc:var(--primary-light)}
 </section>
 <p class="note">الأوزان للمتر المكعب الجاهز، حصو 20 ملم وسمنت صنف 32.5. كيس السمنت 50 كغم. تحويل الوزن إلى م³ تقديري: الرمل 1600 والحصو 1500 كغم/م³. العربانة محسوبة 0.06 م³ (60 لتر)، مليانة للحافة، يعني كل 1 م³ حوالي 17 عربانة. الماء تقديري لرمل وحصو ناشفين من برة، وإذا الرمل رطب قلل الماء. المقاومة هي مقاومة المكعب بعمر 28 يوم.</p>
 </div>
+</div></details></div>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -4949,7 +4951,7 @@ function run(){
    row('السمنت',f(r.bags,0)+' كيس',f(r.kg,0)+' كغم')+
    row('الرمل',f(r.sand/1600,2)+' م³',br(r.sand,1600)+' ، '+f(r.sand,0)+' كغم')+
    row('الحصو',f(r.gravel/1500,2)+' م³',br(r.gravel,1500)+' ، '+f(r.gravel,0)+' كغم')+
-   row('الماء','حوالي '+f(r.water,0)+' لتر','<strong>حوالي '+f(r.perBag,0)+' لتر لكل كيس سمنت</strong> ، '+f(r.water/1000,2)+' م³')+addRows(r.kg)+'</table>';
+   row('الماء الكلي','حوالي '+f(r.water,0)+' لتر','<strong>حوالي '+f(r.perBag,0)+' لتر لكل كيس سمنت</strong> ، '+f(r.water/1000,2)+' م³')+addRows(r.kg)+'</table>';
 }
 ['md-l','md-w','md-h','md-x','md-m','md-d1','md-s1','md-d2','md-s2','md-n','md-c','md-lp','md-a1','md-a2','md-a3','md-q1','md-q2','md-q3'].forEach(function(i){$(i).addEventListener('input',run)});
 $('md-t').addEventListener('change',fill);
