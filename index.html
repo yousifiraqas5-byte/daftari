@@ -70,7 +70,7 @@
             <div>
                 <div class="brand">
                     دفتري
-                    <span class="app-upd" id="appUpd">آخر تحديث 01/01/2027 10:24 ص · v169</span>
+                    <span class="app-upd" id="appUpd">آخر تحديث 02/01/2027 8:50 ص · v174</span>
                 </div>
 
                 <div
@@ -436,6 +436,37 @@
                     </span>
 
                 </button>
+
+                <!-- MADANI -->
+
+                <button
+                    type="button"
+                    class="main-section-card home-card"
+                    data-page="madaniPage"
+                >
+
+                    <div class="section-card-icon">
+                        🧱
+                    </div>
+
+                    <div class="section-card-text">
+
+                        <span>
+                            مدني
+                        </span>
+
+                        <small>
+                            حساب الصب والتسليح
+                        </small>
+
+                    </div>
+
+                    <span class="section-arrow">
+                        ‹
+                    </span>
+
+                </button>
+
 
 
 
@@ -4723,6 +4754,211 @@ sum();})();</script><!--LC-END-->
 
 
 <!--HVP-END-->
+
+<!--MD-START-->
+        <section class="page" id="madaniPage">
+            <div class="page-header">
+                <button type="button" class="back-button" data-page="homePage">‹</button>
+                <div><span class="eyebrow">Civil</span><h1>مدني</h1></div>
+            </div>
+<style>
+#madani{--card:var(--surface);--line:var(--border);--soft:var(--text-secondary);--acc:var(--primary-dark);font-size:16px;line-height:1.6;color:var(--text)}
+body.dark #madani{--acc:var(--primary-light)}
+#madani *{box-sizing:border-box}
+#madani h2{font-size:17px;margin:0 0 10px}
+#madani p{margin:0 0 16px;color:var(--soft)}
+#madani section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+#madani .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#madani .g.two{align-items:end;grid-template-columns:2fr 1fr;margin-top:12px}
+#madani label{display:block;font-size:14px;color:var(--soft)}
+#madani input,#madani select{width:100%;margin-top:4px;padding:10px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px}
+#madani input:focus,#madani select:focus{outline:2px solid var(--acc);outline-offset:1px}
+#madani table{width:100%;border-collapse:collapse}
+#madani td{padding:11px 0;border-top:1px solid var(--line);vertical-align:top}
+#madani tr:first-child td{border-top:0}
+#madani td:last-child{text-align:left}
+#madani b{font-size:20px;color:var(--acc);font-variant-numeric:tabular-nums}
+#madani small{display:block;color:var(--soft);font-size:14px}
+#madani .warn{border:2px solid #b4540a;border-radius:8px;padding:10px 12px;margin:12px 0 0;font-size:14px;color:inherit}
+#madani .mx th{font-size:14px;font-weight:600;color:var(--soft);text-align:right;padding:0 0 8px}
+#madani .mx td{text-align:right;padding:10px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+#madani .mx th,#madani .mx td{padding-left:8px}
+#madani .mx .on td{color:var(--acc);font-weight:700}
+#madani .g.even{grid-template-columns:1fr 1fr}
+#madani small strong{font-size:16px;color:var(--acc)}
+#madani summary{font-size:17px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;margin:-16px;padding:16px;border-radius:10px}
+#madani summary::-webkit-details-marker{display:none}
+#madani summary::after{content:"+";margin-inline-start:auto;font-size:24px;line-height:1;color:var(--acc)}
+#madani details[open] summary::after{content:"\2212"}
+#madani details[open] summary{margin-bottom:0}
+#madani summary:focus-visible{outline:2px solid var(--acc)}
+#madani summary span{font-size:14px;font-weight:400;color:var(--acc)}
+#madani .ck{display:flex;align-items:center;gap:10px;font-size:16px;color:inherit;padding:8px 0;cursor:pointer}
+#madani .ck input{width:20px;height:20px;margin:0;padding:0;accent-color:var(--acc)}
+#madani [hidden]{display:none}
+#madani .note{font-size:14px;margin:0}
+</style>
+<div id="madani">
+<p>اكتب قياسات الصب ويطلعلك السمنت والرمل والحصو.</p>
+<section>
+<h2>قياسات الصب</h2>
+<div class="g">
+<label>الطول (متر)<input id="md-l" inputmode="decimal"></label>
+<label>العرض (متر)<input id="md-w" inputmode="decimal"></label>
+<label>الارتفاع (سم)<input id="md-h" inputmode="decimal"></label>
+</div>
+<div class="g two">
+<label>نوع الصب<select id="md-t"><option value="p">غير مسلح</option><option value="r">مسلح</option></select></label>
+<label>الهدر (%)<input id="md-x" inputmode="decimal" value="5"></label>
+</div>
+<label style="margin-top:12px">الخلطة ، MPa ، النسبة بالوزن (سمنت : رمل : حصو)<select id="md-m"></select></label>
+<div id="md-info"></div>
+</section>
+<section id="md-steel" hidden>
+<h2>حديد التسليح</h2>
+<p class="note">لشبكة سقف أو أرضية أو أساس. خذ حجم الشيش والمسافة وعدد الحصران من المخطط.</p>
+<div class="g two even">
+<label>حجم الشيش بالطول<select id="md-d1"><option value="">اختار</option><option value="6">6 ملم</option><option value="8">8 ملم</option><option value="10">10 ملم</option><option value="12">12 ملم</option><option value="14">14 ملم</option><option value="16">16 ملم</option><option value="18">18 ملم</option><option value="20">20 ملم</option><option value="22">22 ملم</option><option value="25">25 ملم</option></select></label>
+<label>المسافة (سم)<input id="md-s1" inputmode="decimal"></label>
+<label>حجم الشيش بالعرض<select id="md-d2"><option value="">اختار</option><option value="6">6 ملم</option><option value="8">8 ملم</option><option value="10">10 ملم</option><option value="12">12 ملم</option><option value="14">14 ملم</option><option value="16">16 ملم</option><option value="18">18 ملم</option><option value="20">20 ملم</option><option value="22">22 ملم</option><option value="25">25 ملم</option></select></label>
+<label>المسافة (سم)<input id="md-s2" inputmode="decimal"></label>
+<label>كم حصيرة<select id="md-n"><option value="1">حصيرة وحدة</option><option value="2">حصيرتين</option></select></label>
+<label>الغطاء (سم)<input id="md-c" inputmode="decimal"></label>
+</div>
+<label style="margin-top:12px">زيادة للتراكب والهدر (%)<input id="md-lp" inputmode="decimal" value="10"></label>
+<div id="md-sout" aria-live="polite" style="margin-top:12px"></div>
+</section>
+<section>
+<details id="md-add">
+<summary>مواد مضافة (اختياري)<span id="md-acount"></span></summary>
+<label class="ck"><input type="checkbox" id="md-a1"> سيليكا (Silica Fume)</label>
+<label id="md-f1" hidden>الجرعة (% من وزن السمنت)<input id="md-q1" inputmode="decimal"><small>المعتاد 5 إلى 10%</small></label>
+<label class="ck"><input type="checkbox" id="md-a2"> ملدن فائق (Superplasticizer)</label>
+<label id="md-f2" hidden>الجرعة (% من وزن السمنت)<input id="md-q2" inputmode="decimal"><small>المعتاد حوالي 0.8 إلى 2.5%، والأصح المكتوب على العلبة</small></label>
+<label class="ck"><input type="checkbox" id="md-a3"> مادة ثانية</label>
+<label id="md-f3" hidden>الجرعة (% من وزن السمنت)<input id="md-q3" inputmode="decimal"><small>حسب المكتوب على العلبة</small></label>
+<div id="md-anote"></div>
+</details>
+</section>
+<section aria-live="polite">
+<h2>الكميات المطلوبة</h2>
+<div id="md-out"></div>
+</section>
+<section>
+<details id="md-ratios">
+<summary>نسب الخلط (سمنت : رمل : حصو)</summary>
+<div id="md-all" style="margin-top:12px"></div>
+</details>
+</section>
+<section>
+<h2>المواصفة</h2>
+<div id="md-spec"></div>
+</section>
+<p class="note">الأوزان للمتر المكعب الجاهز، حصو 20 ملم وسمنت صنف 32.5. كيس السمنت 50 كغم. تحويل الوزن إلى م³ تقديري: الرمل 1600 والحصو 1500 كغم/م³. العربانة محسوبة 0.06 م³ (60 لتر)، مليانة للحافة، يعني كل 1 م³ حوالي 17 عربانة. الماء تقديري لرمل وحصو ناشفين من برة، وإذا الرمل رطب قلل الماء. المقاومة هي مقاومة المكعب بعمر 28 يوم.</p>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function num(s){
+  s=String(s).trim().replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632})
+   .replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/[٫،,]/g,'.');
+  return /^\d*\.?\d+$|^\d+\.$/.test(s)?parseFloat(s):NaN;
+}
+function f(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d})}
+// لكل 1 م³: سمنت، رمل، حصو (كغم)، ماء (لتر)
+var MIX={
+ p:[['ST1','ST1 ، 7.5 MPa',230,770,1155,165],['ST2','ST2 ، 10 MPa',265,760,1135,180],['ST3','ST3 ، 15 MPa',295,745,1120,180],['ST4','ST4 ، 20 MPa',330,735,1100,180],['ST5','ST5 ، 25 MPa',375,720,1080,180]],
+ r:[['RC25/30','RC25/30 ، 30 MPa',400,700,1040,195,'0.65',260],['RC28/35','RC28/35 ، 35 MPa',430,680,1030,195,'0.60',280],['RC32/40','RC32/40 ، 40 MPa',460,650,1030,195,'0.55',300]]}; // أوزان RC تقديرية، والحدود من المواصفة
+// نفس الدرجات للصب غير المسلح
+MIX.p=MIX.p.concat(MIX.r.map(function(m){var c=m.slice();c[0]=c[0].replace('R','');c[1]=c[1].replace('R','');return c}));
+
+function type(){return $('md-t').value}
+function calc(L,W,Hcm,m,waste){
+  var v=L*W*Hcm/100,k=v*(1+waste/100);
+  return {v:v,kg:k*m[2],bags:Math.ceil(k*m[2]/50-1e-9),sand:k*m[3],gravel:k*m[4],water:k*m[5],perBag:m[5]/m[2]*50};
+}
+function ratio(m,vol){
+  var c=vol?m[2]/1440:m[2],a=vol?m[3]/1600:m[3],b=vol?m[4]/1500:m[4];
+  return '\u20661 : '+(a/c).toFixed(1)+' : '+(b/c).toFixed(1)+'\u2069';
+}
+function all(sel){
+  $('md-all').innerHTML='<table class="mx"><tr><th>الخلطة</th><th>MPa</th><th>بالوزن</th><th>بالحجم (تقريبي)</th></tr>'+
+   MIX[type()].map(function(m){return '<tr'+(m===sel?' class="on"':'')+'><td>'+m[0]+(m[6]?' *':'')+'</td><td>'+m[1].split(' ، ')[1].replace(' MPa','')+'</td><td>'+ratio(m)+'</td><td>'+ratio(m,1)+'</td></tr>'}).join('')+'</table>'+
+   '<p class="note" style="margin-top:8px">* نسبة تقديرية للشراء، مو من المواصفة. النسبة ثابتة لأي كمية، والأوزان لكل 1 م³ مكتوبة بقسم المواصفة.</p>';
+}
+function spec(m){
+  var r=!!m[6],sl={ST1:'S1 (10 إلى 40 ملم)'}[m[0]]||'S2 (50 إلى 90 ملم)';
+  $('md-spec').innerHTML='<table>'+
+   row('المواصفة','BS 8500','البريطانية، المكملة لـ BS EN 206')+
+   row('الخلطة',m[0],r?(type()==='r'?'الحد الأدنى للمسلح: C25/30':'مقاومة المكعب '+m[1].split(' ، ')[1]):'Standardized Prescribed Concrete')+
+   (r?row('الماء ÷ السمنت',m[6],'كحد أقصى')+row('أقل سمنت',m[7]+' كغم/م³','حسب المواصفة'):row('الهبوط (Slump)',sl.split(' ')[0],sl.slice(3)))+
+   row('لكل 1 م³',m[2]+' كغم سمنت',m[3]+' كغم رمل، '+m[4]+' كغم حصو'+(r?' (تقدير، مو من المواصفة)':''))+'</table>';
+}
+// وزن المتر = القطر² ÷ 162
+function steel(len,span,d,sp,cov,n,lap){
+  var bl=len-2*cov/100,cnt=(Math.ceil((span-2*cov/100)*100/sp-1e-9)+1)*n,m=cnt*bl*(1+lap/100);
+  return {cnt:cnt,bl:bl,kg:m*d*d/162,st:Math.ceil(m/12-1e-9)};
+}
+function runSteel(L,W){
+  var g=function(i){return num($(i).value)},o=$('md-sout'),c=g('md-c'),lp=g('md-lp'),n=+$('md-n').value;
+  var q=[['بالطول',L,W,+$('md-d1').value,g('md-s1')],['بالعرض',W,L,+$('md-d2').value,g('md-s2')]];
+  if(!(L>0&&W>0&&c>=0&&lp>=0&&L>2*c/100&&W>2*c/100&&q.every(function(x){return x[3]>0&&x[4]>0}))){
+    o.innerHTML='<p class="note">اكتب قياسات الصب، واختار حجم الشيش والمسافة للاتجاهين، واكتب الغطاء.</p>';return}
+  var t=0,h=q.map(function(x){var z=steel(x[1],x[2],x[3],x[4],c,n,lp);t+=z.kg;
+    return row('الشيش '+x[0],z.cnt+' شيش','حجم '+x[3]+' ملم، طول الواحد '+f(z.bl,2)+' م<br>للشراء: '+z.st+' شيش طول 12 م ، '+f(z.kg,0)+' كغم')}).join('');
+  o.innerHTML='<table>'+row('الحصران',n===1?'حصيرة وحدة':'حصيرتين',n===1?'شيش بالطول وشيش بالعرض':'العدد جوه للحصيرتين سوية')+h+row('مجموع الحديد',f(t,0)+' كغم',f(t/1000,2)+' طن، ويه الزيادة')+'</table>';
+}
+var ADD=[['1','السيليكا',10],['2','الملدن الفائق',5],['3','المادة الثانية',5]];
+function adds(){
+  var n=[],on=function(k){return $('md-a'+k).checked};
+  ADD.forEach(function(a){
+    $('md-f'+a[0]).hidden=!on(a[0]);
+    if(on(a[0])&&num($('md-q'+a[0]).value)>a[2])n.push('جرعة '+a[1]+' أعلى من '+a[2]+'%، راجعها قبل ما تعتمدها.');
+  });
+  if(on('1')&&!on('2'))n.push('السيليكا تسحب ماء، وعادةً ينضاف وياها ملدن فائق بدل زيادة الماء.');
+  if(on('1'))n.push('السيليكا محسوبة إضافة فوق السمنت، مو بداله.');
+  var c=ADD.filter(function(a){return on(a[0])}).length;$('md-acount').textContent=c?'مختار: '+c:'';
+  $('md-anote').innerHTML=n.map(function(x){return '<p class="note" style="margin-top:8px">'+x+'</p>'}).join('');
+}
+function addRows(kg){
+  return ADD.filter(function(a){return $('md-a'+a[0]).checked}).map(function(a){
+    var q=num($('md-q'+a[0]).value);
+    return q>0?row(a[1],f(kg*q/100,1)+' كغم',f(q*500,0)+' غم لكل كيس سمنت ، '+f(q,2)+'%'):row(a[1],'؟','اكتب الجرعة');
+  }).join('');
+}
+function fill(){
+  var t=type();$('md-steel').hidden=t!=='r';
+  $('md-m').innerHTML=MIX[t].map(function(m){return '<option value="'+m[0]+'"'+(m[0]==='ST4'?' selected':'')+'>\u2066'+m[1].replace(' ، ',' | ')+' | '+ratio(m).slice(1,-1)+'\u2069</option>'}).join('');
+  $('md-info').innerHTML=t==='r'
+   ?'<p class="warn"><strong>للشراء التقديري فقط، مو خلطة تنفيذ.</strong> المواصفة البريطانية تطلب للمسلح C25/30 على الأقل، وخلطات ST ما توصلها. الأوزان هنا تقدير مو من المواصفة. الخلطة النهائية من المخطط أو معمل الخرسانة ويه فحص المكعبات.</p>'
+   :'<p class="note" style="margin-top:12px">خلطات ST من BS 8500-2، ومن 30 MPa وفوق الأوزان تقدير للشراء وتحتاج تصميم خلطة. لا تستعملها للسقوف والأعمدة والأسس المسلحة.</p>';
+  run();
+}
+function row(n,big,sub){return '<tr><td>'+n+'</td><td><b>'+big+'</b><small>'+sub+'</small></td></tr>'}
+function run(){
+  var L=num($('md-l').value),W=num($('md-w').value),H=num($('md-h').value),x=$('md-x').value.trim()===''?0:num($('md-x').value);
+  var mx=MIX[type()].filter(function(m){return m[0]===$('md-m').value})[0];spec(mx);all(mx);
+  adds();
+  if(type()==='r')runSteel(L,W);
+  var B=60; // سعة العربانة باللتر
+  function br(kg,d){return '<strong>حوالي '+f(Math.ceil(kg/d*1000/B-1e-9),0)+' عربانة</strong>'}
+  if(!(L>0&&W>0&&H>0&&x>=0)){$('md-out').innerHTML='<p class="note">اكتب الطول والعرض والارتفاع بأرقام أكبر من صفر.</p>';return}
+  var r=calc(L,W,H,mx,x);
+  $('md-out').innerHTML='<table>'+
+   row('حجم الصب',f(r.v,2)+' م³','بدون الهدر')+
+   row('السمنت',f(r.bags,0)+' كيس',f(r.kg,0)+' كغم')+
+   row('الرمل',f(r.sand/1600,2)+' م³',br(r.sand,1600)+' ، '+f(r.sand,0)+' كغم')+
+   row('الحصو',f(r.gravel/1500,2)+' م³',br(r.gravel,1500)+' ، '+f(r.gravel,0)+' كغم')+
+   row('الماء','حوالي '+f(r.water,0)+' لتر','<strong>حوالي '+f(r.perBag,0)+' لتر لكل كيس سمنت</strong> ، '+f(r.water/1000,2)+' م³')+addRows(r.kg)+'</table>';
+}
+['md-l','md-w','md-h','md-x','md-m','md-d1','md-s1','md-d2','md-s2','md-n','md-c','md-lp','md-a1','md-a2','md-a3','md-q1','md-q2','md-q3'].forEach(function(i){$(i).addEventListener('input',run)});
+$('md-t').addEventListener('change',fill);
+fill();
+})();
+</script>
+        </section>
+<!--MD-END-->
+
 
 <!-- =================================================
              HOME EXPENSES
