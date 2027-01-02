@@ -70,7 +70,7 @@
             <div>
                 <div class="brand">
                     دفتري
-                    <span class="app-upd" id="appUpd">آخر تحديث 02/01/2027 8:53 ص · v175</span>
+                    <span class="app-upd" id="appUpd">آخر تحديث 02/01/2027 8:58 ص · v176</span>
                 </div>
 
                 <div
@@ -4948,10 +4948,10 @@ function run(){
   var r=calc(L,W,H,mx,x);
   $('md-out').innerHTML='<table>'+
    row('حجم الصب',f(r.v,2)+' م³','بدون الهدر')+
-   row('السمنت',f(r.bags,0)+' كيس',f(r.kg,0)+' كغم')+
+   row('السمنت',f(r.bags,0)+' كيس للشراء','<strong>تستعمل منها '+f(r.kg,0)+' كغم</strong> ، يعني '+f(r.kg/50,2)+' كيس')+
    row('الرمل',f(r.sand/1600,2)+' م³',br(r.sand,1600)+' ، '+f(r.sand,0)+' كغم')+
    row('الحصو',f(r.gravel/1500,2)+' م³',br(r.gravel,1500)+' ، '+f(r.gravel,0)+' كغم')+
-   row('الماء الكلي','حوالي '+f(r.water,0)+' لتر','<strong>حوالي '+f(r.perBag,0)+' لتر لكل كيس سمنت</strong> ، '+f(r.water/1000,2)+' م³')+addRows(r.kg)+'</table>';
+   row('الماء الكلي','حوالي '+f(r.water,0)+' لتر','<strong>للصبة كلها، ويه '+f(r.kg,0)+' كغم سمنت</strong><br>'+f(r.water/1000,2)+' م³ ، وإذا تخلط كيس كامل 50 كغم: '+f(r.perBag,0)+' لتر')+addRows(r.kg)+'</table>';
 }
 ['md-l','md-w','md-h','md-x','md-m','md-d1','md-s1','md-d2','md-s2','md-n','md-c','md-lp','md-a1','md-a2','md-a3','md-q1','md-q2','md-q3'].forEach(function(i){$(i).addEventListener('input',run)});
 $('md-t').addEventListener('change',fill);
